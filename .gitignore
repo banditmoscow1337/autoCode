@@ -1,0 +1,6 @@
+/bin/
+/coverage.out
+/ir.test
+/bv4tool
+/bv4tool.exe
+.DS_Store

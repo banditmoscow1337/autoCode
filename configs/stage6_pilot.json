@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "generator_version": "bv4-typed-dag-sha256-v1",
+  "dataset_id": "stage6-pilot-v1",
+  "phase": "pilot",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "pool_multiplier": 12,
+  "constant_percent": 25,
+  "reuse_percent": 20,
+  "reject_at_most_one_operation": true,
+  "profiles": [
+    {
+      "split": "train",
+      "count_per_seed": 40,
+      "min_operations": 2,
+      "max_operations": 6,
+      "max_depth": 6,
+      "operation_weights": [
+        {
+          "op": "ADD",
+          "weight": 4
+        },
+        {
+          "op": "SUB",
+          "weight": 4
+        },
+        {
+          "op": "AND",
+          "weight": 2
+        },
+        {
+          "op": "OR",
+          "weight": 2
+        },
+        {
+          "op": "XOR",
+          "weight": 2
+        },
+        {
+          "op": "NOT",
+          "weight": 1
+        },
+        {
+          "op": "SHL1",
+          "weight": 1
+        },
+        {
+          "op": "LSHR1",
+          "weight": 1
+        },
+        {
+          "op": "EQ",
+          "weight": 1
+        },
+        {
+          "op": "ULT",
+          "weight": 2
+        },
+        {
+          "op": "ITE",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "split": "tune",
+      "count_per_seed": 20,
+      "min_operations": 4,
+      "max_operations": 10,
+      "max_depth": 10,
+      "operation_weights": [
+        {
+          "op": "ADD",
+          "weight": 4
+        },
+        {
+          "op": "SUB",
+          "weight": 4
+        },
+        {
+          "op": "AND",
+          "weight": 2
+        },
+        {
+          "op": "OR",
+          "weight": 2
+        },
+        {
+          "op": "XOR",
+          "weight": 2
+        },
+        {
+          "op": "NOT",
+          "weight": 1
+        },
+        {
+          "op": "SHL1",
+          "weight": 1
+        },
+        {
+          "op": "LSHR1",
+          "weight": 1
+        },
+        {
+          "op": "EQ",
+          "weight": 1
+        },
+        {
+          "op": "ULT",
+          "weight": 2
+        },
+        {
+          "op": "ITE",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "count_per_seed": 40,
+      "min_operations": 6,
+      "max_operations": 12,
+      "max_depth": 12,
+      "operation_weights": [
+        {
+          "op": "ADD",
+          "weight": 4
+        },
+        {
+          "op": "SUB",
+          "weight": 4
+        },
+        {
+          "op": "AND",
+          "weight": 2
+        },
+        {
+          "op": "OR",
+          "weight": 2
+        },
+        {
+          "op": "XOR",
+          "weight": 2
+        },
+        {
+          "op": "NOT",
+          "weight": 1
+        },
+        {
+          "op": "SHL1",
+          "weight": 1
+        },
+        {
+          "op": "LSHR1",
+          "weight": 1
+        },
+        {
+          "op": "EQ",
+          "weight": 1
+        },
+        {
+          "op": "ULT",
+          "weight": 2
+        },
+        {
+          "op": "ITE",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "split": "shift",
+      "count_per_seed": 20,
+      "min_operations": 6,
+      "max_operations": 12,
+      "max_depth": 6,
+      "operation_weights": [
+        {
+          "op": "ADD",
+          "weight": 1
+        },
+        {
+          "op": "SUB",
+          "weight": 1
+        },
+        {
+          "op": "AND",
+          "weight": 4
+        },
+        {
+          "op": "OR",
+          "weight": 4
+        },
+        {
+          "op": "XOR",
+          "weight": 4
+        },
+        {
+          "op": "NOT",
+          "weight": 2
+        },
+        {
+          "op": "SHL1",
+          "weight": 4
+        },
+        {
+          "op": "LSHR1",
+          "weight": 4
+        },
+        {
+          "op": "EQ",
+          "weight": 3
+        },
+        {
+          "op": "ULT",
+          "weight": 1
+        },
+        {
+          "op": "ITE",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

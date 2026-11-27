@@ -1,0 +1,7 @@
+validation/stage6/** linguist-generated=true
+validation/stage6/*.csv whitespace=cr-at-eol
+validation/stage6/prior_failure/*.log -whitespace
+validation/stage7/** linguist-generated=true
+validation/stage7/**/*.csv whitespace=cr-at-eol
+validation/stage7/*.csv whitespace=cr-at-eol
+validation/stage8/** linguist-generated=true

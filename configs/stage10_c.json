@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "recipe": "greedy-mdl-or-tune-v1",
+  "variant": "C",
+  "max_library": 32,
+  "max_candidates": 24,
+  "max_rounds": 8,
+  "tune_tasks": 12,
+  "max_evaluations": 100,
+  "trial_cpu_limit_ns": 500000000,
+  "trial_wall_timeout_ns": 5000000000,
+  "selection_cpu_limit_ns": 60000000000
+}

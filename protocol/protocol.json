@@ -1,0 +1,1310 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "formal-synthesis-bv4-dag",
+  "protocol_version": "1.0.0",
+  "semantics_id": "bv4-pure-dag-1",
+  "created_date": "2026-10-29",
+  "scope": {
+    "completed_stage": 1,
+    "artifact_kind": "semantic_contract",
+    "ready_for": "stage_2_ir_implementation",
+    "experiment_preregistered": false
+  },
+  "source": {
+    "plan_library_file_id": "libfile_5f4caefc2f908191afcaccd32dd42687",
+    "plan_section": 1,
+    "plan_url": "https://chatgpt.com/library?file_id=libfile_5f4caefc2f908191afcaccd32dd42687&account_id=personal"
+  },
+  "signature": {
+    "inputs": [
+      {
+        "name": "x",
+        "type": "BV4"
+      },
+      {
+        "name": "y",
+        "type": "BV4"
+      }
+    ],
+    "output_type": "BV4",
+    "output_count": 1
+  },
+  "types": {
+    "BV4": {
+      "kind": "unsigned_bit_vector",
+      "width_bits": 4,
+      "min": 0,
+      "max": 15,
+      "modulus": 16,
+      "external_value_encoding": "integer_literal_without_fraction_or_exponent",
+      "implicit_casts": false
+    },
+    "Bool": {
+      "kind": "boolean",
+      "values": [
+        false,
+        true
+      ],
+      "external_value_encoding": "json_boolean",
+      "implicit_casts": false
+    }
+  },
+  "terminals": {
+    "INPUT": {
+      "allowed_names": [
+        "x",
+        "y"
+      ],
+      "output_type": "BV4",
+      "primitive_size_cost": 0
+    },
+    "CONST": {
+      "allowed_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output_type": "BV4",
+      "primitive_size_cost": 0
+    },
+    "boolean_literals_allowed": false
+  },
+  "operators": [
+    {
+      "opcode": "ADD",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "add_mod_16",
+      "definition": "(a + b) mod 16",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "SUB",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "sub_mod_16",
+      "definition": "(a - b + 16) mod 16",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "AND",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "bitwise_and_4",
+      "definition": "sum(2^i * (a_i AND b_i), i=0..3)",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "OR",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "bitwise_or_4",
+      "definition": "sum(2^i * (a_i OR b_i), i=0..3)",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "XOR",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "bitwise_xor_4",
+      "definition": "sum(2^i * (a_i XOR b_i), i=0..3)",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "NOT",
+      "input_types": [
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "bitwise_not_4",
+      "definition": "15 - a",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "SHL1",
+      "input_types": [
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "shift_left_1_mod_16",
+      "definition": "(2 * a) mod 16",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "LSHR1",
+      "input_types": [
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "logical_shift_right_1",
+      "definition": "floor(a / 2)",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "EQ",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "Bool",
+      "semantics_token": "unsigned_equal",
+      "definition": "a == b",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "ULT",
+      "input_types": [
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "Bool",
+      "semantics_token": "unsigned_less_than",
+      "definition": "a < b",
+      "primitive_size_cost": 1
+    },
+    {
+      "opcode": "ITE",
+      "input_types": [
+        "Bool",
+        "BV4",
+        "BV4"
+      ],
+      "output_type": "BV4",
+      "semantics_token": "select_word",
+      "definition": "if c then a else b",
+      "primitive_size_cost": 1
+    }
+  ],
+  "definition_conventions": {
+    "binary_operand_names": [
+      "a",
+      "b"
+    ],
+    "unary_operand_name": "a",
+    "ite_operand_names": [
+      "c",
+      "a",
+      "b"
+    ],
+    "bit_indexing": "least_significant_bit_is_0",
+    "a_i": "floor(a / 2^i) mod 2",
+    "b_i": "floor(b / 2^i) mod 2",
+    "mod": "nonnegative_remainder",
+    "floor": "mathematical_floor",
+    "definitions_are_not_host_language_code": true
+  },
+  "graph_contract": {
+    "acyclic": true,
+    "pure": true,
+    "deterministic": true,
+    "total_on_well_typed_inputs": true,
+    "all_declared_nodes_must_be_well_formed": true,
+    "unused_inputs_allowed": true,
+    "well_formed_unreachable_nodes_allowed": true,
+    "unknown_operations_allowed": false,
+    "implicit_numeric_truncation_on_input": false,
+    "implicit_boolean_numeric_conversion": false,
+    "size_reachability": "all_argument_edges_from_output_including_both_ITE_branches",
+    "algorithm_changes_semantics": false
+  },
+  "macros": {
+    "semantics": "transparent_parameter_substitution",
+    "parameter_type": "BV4",
+    "min_parameters": 1,
+    "max_parameters": 2,
+    "all_parameters_must_be_reachable": true,
+    "output_types": [
+      "BV4",
+      "Bool"
+    ],
+    "free_variables_allowed": false,
+    "recursive_definitions_allowed": false,
+    "min_expanded_body_primitive_nodes": 1,
+    "definitions_immutable_per_run": true,
+    "unknown_macro_references_allowed": false,
+    "all_base_primitives_remain_available": true,
+    "active_capacity_pilot_default": 32,
+    "active_capacity_frozen_at": "stage_10_before_main_evaluation",
+    "definition_identity_fields": [
+      "block_id",
+      "definition_version"
+    ],
+    "block_id_pattern": "^[a-z][a-z0-9_]*$",
+    "definition_version_pattern": "^[0-9]+$",
+    "identity_reuse_with_different_body": "invalid"
+  },
+  "program_size": {
+    "metric_id": "expanded_reachable_structural_dag_nodes_v1",
+    "min_inclusive": 0,
+    "max_inclusive": 12,
+    "unit": "primitive_operation_nodes",
+    "normalization_order": [
+      "validate_all_nodes_and_definitions",
+      "expand_all_macro_calls",
+      "retain_nodes_reachable_from_output_via_all_argument_edges",
+      "merge_exact_structural_duplicates",
+      "count_primitive_operation_nodes"
+    ],
+    "structural_input_key_fields": [
+      "INPUT",
+      "input_name"
+    ],
+    "structural_constant_key_fields": [
+      "CONST",
+      "integer_value"
+    ],
+    "structural_operation_key_fields": [
+      "opcode",
+      "ordered_argument_structural_keys"
+    ],
+    "preserve_argument_order": true,
+    "algebraic_normalization": false,
+    "commutative_reordering": false,
+    "constant_folding": false,
+    "semantic_equivalence_merging": false,
+    "all_variants_and_reference_graphs_share_rule": true,
+    "hash_match_without_structural_comparison_is_sufficient": false
+  },
+  "search_priority": {
+    "metric_id": "compact_reachable_symbol_weight_sum_v1",
+    "unit": "dimensionless_integer",
+    "representation": "reachable_structurally_merged_compact_graph_before_macro_expansion",
+    "count_terminals": true,
+    "count_macro_calls_as_one_symbol": true,
+    "weight_domain": "strictly_positive_integer",
+    "A_all_symbol_weights": 1,
+    "B_C_D_weight_tables": null,
+    "B_C_D_weight_tables_required_before_run": true,
+    "B_C_D_weight_tables_defined_at": "stages_7_to_9",
+    "macro_weight_formula_same_for_C_and_D": true,
+    "tie_break_order": [
+      "search_priority_ascending",
+      "expanded_program_size_ascending",
+      "canonical_compact_key_bytes_ascending"
+    ],
+    "canonical_compact_key_format": {
+      "input": [
+        "I",
+        "input_name"
+      ],
+      "constant": [
+        "C",
+        "integer_value"
+      ],
+      "primitive": [
+        "O",
+        "opcode",
+        "ordered_argument_keys_as_array"
+      ],
+      "macro": [
+        "M",
+        "block_id",
+        "definition_version",
+        "ordered_argument_keys_as_array"
+      ],
+      "root": [
+        "semantics_id",
+        "term_key"
+      ],
+      "serialization": "UTF-8_JSON_arrays_no_whitespace_ASCII_escaped_strings_integer_literals",
+      "comparison": "unsigned_lexicographic_byte_order"
+    },
+    "numeric_overflow": "ERROR_never_wrap_or_saturate",
+    "priority_is_not_program_size_or_cpu_time": true
+  },
+  "verification": {
+    "domain_cardinality": 256,
+    "x_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "input_order": "x_ascending_outer_y_ascending_inner",
+    "table_index": "16*x+y",
+    "expected_outputs_type": "array_of_256_BV4_values",
+    "equivalence": "same_output_on_every_ordered_input_pair",
+    "candidate_acceptance": [
+      "well_formed",
+      "expanded_size_at_most_12",
+      "matches_all_256_outputs",
+      "within_applicable_run_resource_limits"
+    ],
+    "counterexample": "first_mismatch_in_input_order",
+    "sample_agreement_implies_acceptance": false,
+    "incomplete_verification_implies_acceptance": false,
+    "independent_evaluation_required": true,
+    "guarantee_scope": "finite_BV4_model_relative_to_specification_and_trusted_checker"
+  },
+  "resource_accounting": {
+    "cpu_unit": "nanoseconds",
+    "cpu_definition": "user_plus_system_CPU_all_participating_processes_counted_once",
+    "wall_time_unit": "nanoseconds",
+    "wall_time_is_cpu_time": false,
+    "memory_unit": "bytes",
+    "peak_memory_measurement": "simultaneous_aggregate_resident_memory_of_participating_workers",
+    "program_execution_time_separate_from_synthesis_cost": true,
+    "cost_components": [
+      "training",
+      "mining",
+      "block_checks",
+      "selection",
+      "search",
+      "counterexample_checks",
+      "final_verification",
+      "online_overhead"
+    ],
+    "all_cost_components_disjoint": true,
+    "offline_components_charged_to_every_variant_that_uses_them": true,
+    "runtime_benchmark_representation": "common_expanded_primitive_graph",
+    "search_cpu_limit_seconds_reference": {
+      "pilot": 5,
+      "main": 30
+    },
+    "reference_limits_status": "initial_plan_defaults_not_preregistration",
+    "run_manifest_required_fields": [
+      "protocol_id",
+      "protocol_version",
+      "semantics_id",
+      "protocol_file_digest",
+      "variant",
+      "task_id",
+      "task_manifest_digest",
+      "library_manifest_digest",
+      "weight_table_digest",
+      "cpu_limits_with_scopes",
+      "memory_limit_bytes",
+      "hardware_and_runtime",
+      "memory_collector_id",
+      "seed"
+    ],
+    "missing_required_run_limit": "ERROR_INVALID_RUN_CONFIGURATION",
+    "no_unstated_memory_limit": true,
+    "resource_limits_do_not_change_function_semantics": true
+  },
+  "task_statuses": [
+    {
+      "code": "SOLVED",
+      "terminal": true,
+      "meaning": "candidate_passed_all_acceptance_conditions"
+    },
+    {
+      "code": "EXHAUSTED",
+      "terminal": true,
+      "meaning": "complete_search_exhausted_declared_finite_canonical_grammar",
+      "requires": [
+        "grammar_fingerprint",
+        "expanded_size_bound",
+        "completeness_justification",
+        "no_earlier_resource_stop"
+      ]
+    },
+    {
+      "code": "CPU_LIMIT",
+      "terminal": true,
+      "meaning": "measured_CPU_limit_triggered_before_acceptance",
+      "requires": [
+        "phase",
+        "limit_scope",
+        "limit_value",
+        "observed_value"
+      ]
+    },
+    {
+      "code": "MEMORY_LIMIT",
+      "terminal": true,
+      "meaning": "declared_memory_limit_triggered_before_acceptance",
+      "requires": [
+        "phase",
+        "limit_value"
+      ],
+      "requires_any_of": [
+        "observed_value",
+        "os_evidence"
+      ]
+    },
+    {
+      "code": "ERROR",
+      "terminal": true,
+      "meaning": "invalid_configuration_data_candidate_or_execution_failure",
+      "requires": [
+        "phase",
+        "reason"
+      ]
+    }
+  ],
+  "error_reasons": [
+    "INVALID_PROTOCOL",
+    "INVALID_RUN_CONFIGURATION",
+    "INVALID_TASK",
+    "INVALID_CANDIDATE",
+    "VERIFIER_INCONCLUSIVE",
+    "WORKER_FAILURE",
+    "EXTERNAL_WALL_TIMEOUT",
+    "NUMERIC_OVERFLOW",
+    "INTERNAL_ERROR"
+  ],
+  "candidate_events": [
+    {
+      "code": "CANDIDATE_REFUTED",
+      "terminal_for_task": false,
+      "requires": [
+        "candidate_id",
+        "input_pair",
+        "expected",
+        "actual"
+      ]
+    },
+    {
+      "code": "CANDIDATE_INVALID",
+      "terminal_for_task": false,
+      "requires": [
+        "candidate_id",
+        "reason"
+      ],
+      "scope": "candidate_submitted_for_verification_as_admissible",
+      "v1_action": "terminate_task_with_ERROR_INVALID_CANDIDATE"
+    },
+    {
+      "code": "CANDIDATE_VERIFIED",
+      "terminal_for_task": false,
+      "requires": [
+        "candidate_id",
+        "checked_input_count"
+      ],
+      "field_constraints": {
+        "checked_input_count": 256
+      },
+      "v1_action": "SOLVED_only_if_other_acceptance_conditions_hold"
+    }
+  ],
+  "status_rules": {
+    "one_terminal_status_per_task_run": true,
+    "first_terminal_event_wins": true,
+    "proof_of_nonexistence_from_timeout": false,
+    "EXHAUSTED_scope": "canonical_programs_of_this_grammar_and_expanded_size_bound_only",
+    "heuristic_queue_empty_is_exhaustion": false,
+    "late_verification_overrides_resource_stop": false,
+    "unknown_process_death_without_memory_evidence": "ERROR_WORKER_FAILURE",
+    "errors_in_frozen_evaluation_manifest_may_be_silently_removed": false
+  },
+  "conformance": {
+    "operation_cases": [
+      {
+        "op": "ADD",
+        "args": [
+          15,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "op": "ADD",
+        "args": [
+          15,
+          15
+        ],
+        "expected": 14
+      },
+      {
+        "op": "ADD",
+        "args": [
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "op": "SUB",
+        "args": [
+          0,
+          1
+        ],
+        "expected": 15
+      },
+      {
+        "op": "SUB",
+        "args": [
+          1,
+          15
+        ],
+        "expected": 2
+      },
+      {
+        "op": "SUB",
+        "args": [
+          15,
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "op": "AND",
+        "args": [
+          10,
+          12
+        ],
+        "expected": 8
+      },
+      {
+        "op": "AND",
+        "args": [
+          15,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "op": "OR",
+        "args": [
+          10,
+          5
+        ],
+        "expected": 15
+      },
+      {
+        "op": "OR",
+        "args": [
+          8,
+          1
+        ],
+        "expected": 9
+      },
+      {
+        "op": "XOR",
+        "args": [
+          10,
+          12
+        ],
+        "expected": 6
+      },
+      {
+        "op": "XOR",
+        "args": [
+          15,
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "op": "NOT",
+        "args": [
+          0
+        ],
+        "expected": 15
+      },
+      {
+        "op": "NOT",
+        "args": [
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "op": "NOT",
+        "args": [
+          10
+        ],
+        "expected": 5
+      },
+      {
+        "op": "SHL1",
+        "args": [
+          7
+        ],
+        "expected": 14
+      },
+      {
+        "op": "SHL1",
+        "args": [
+          8
+        ],
+        "expected": 0
+      },
+      {
+        "op": "SHL1",
+        "args": [
+          15
+        ],
+        "expected": 14
+      },
+      {
+        "op": "LSHR1",
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "op": "LSHR1",
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "op": "LSHR1",
+        "args": [
+          15
+        ],
+        "expected": 7
+      },
+      {
+        "op": "LSHR1",
+        "args": [
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "op": "EQ",
+        "args": [
+          0,
+          0
+        ],
+        "expected": true
+      },
+      {
+        "op": "EQ",
+        "args": [
+          0,
+          15
+        ],
+        "expected": false
+      },
+      {
+        "op": "EQ",
+        "args": [
+          15,
+          15
+        ],
+        "expected": true
+      },
+      {
+        "op": "ULT",
+        "args": [
+          0,
+          15
+        ],
+        "expected": true
+      },
+      {
+        "op": "ULT",
+        "args": [
+          15,
+          0
+        ],
+        "expected": false
+      },
+      {
+        "op": "ULT",
+        "args": [
+          8,
+          8
+        ],
+        "expected": false
+      },
+      {
+        "op": "ULT",
+        "args": [
+          7,
+          8
+        ],
+        "expected": true
+      },
+      {
+        "op": "ITE",
+        "args": [
+          true,
+          3,
+          12
+        ],
+        "expected": 3
+      },
+      {
+        "op": "ITE",
+        "args": [
+          false,
+          3,
+          12
+        ],
+        "expected": 12
+      },
+      {
+        "op": "ITE",
+        "args": [
+          true,
+          0,
+          15
+        ],
+        "expected": 0
+      },
+      {
+        "op": "ITE",
+        "args": [
+          false,
+          0,
+          15
+        ],
+        "expected": 15
+      }
+    ],
+    "invalid_operand_cases": [
+      {
+        "op": "ADD",
+        "args": [
+          true,
+          1
+        ],
+        "error": "INVALID_TYPE"
+      },
+      {
+        "op": "ADD",
+        "args": [
+          -1,
+          1
+        ],
+        "error": "OUT_OF_RANGE"
+      },
+      {
+        "op": "ADD",
+        "args": [
+          16,
+          0
+        ],
+        "error": "OUT_OF_RANGE"
+      },
+      {
+        "op": "EQ",
+        "args": [
+          true,
+          false
+        ],
+        "error": "INVALID_TYPE"
+      },
+      {
+        "op": "ITE",
+        "args": [
+          1,
+          3,
+          4
+        ],
+        "error": "INVALID_TYPE"
+      },
+      {
+        "op": "ITE",
+        "args": [
+          true,
+          false,
+          3
+        ],
+        "error": "INVALID_TYPE"
+      },
+      {
+        "op": "NOT",
+        "args": [
+          7.0
+        ],
+        "error": "INVALID_TYPE"
+      },
+      {
+        "op": "SHL1",
+        "args": [
+          1,
+          2
+        ],
+        "error": "INVALID_ARITY"
+      }
+    ],
+    "invalid_constant_values": [
+      -1,
+      16,
+      true,
+      7.0
+    ],
+    "expression_notation": "test-only prefix arrays; INPUT and CONST leaves; PARAM and CALL for macro fixtures; not the future serialized graph format",
+    "macro_definitions": [
+      {
+        "block_id": "double",
+        "definition_version": "1",
+        "parameters": [
+          "a"
+        ],
+        "output_type": "BV4",
+        "body": [
+          "ADD",
+          [
+            "PARAM",
+            "a"
+          ],
+          [
+            "PARAM",
+            "a"
+          ]
+        ]
+      },
+      {
+        "block_id": "max_u4",
+        "definition_version": "1",
+        "parameters": [
+          "a",
+          "b"
+        ],
+        "output_type": "BV4",
+        "body": [
+          "ITE",
+          [
+            "ULT",
+            [
+              "PARAM",
+              "a"
+            ],
+            [
+              "PARAM",
+              "b"
+            ]
+          ],
+          [
+            "PARAM",
+            "b"
+          ],
+          [
+            "PARAM",
+            "a"
+          ]
+        ]
+      }
+    ],
+    "size_cases": [
+      {
+        "id": "constant",
+        "expression": [
+          "CONST",
+          7
+        ],
+        "expected_size": 0,
+        "admissible": true,
+        "A_priority": 1
+      },
+      {
+        "id": "one_add",
+        "expression": [
+          "ADD",
+          [
+            "INPUT",
+            "x"
+          ],
+          [
+            "INPUT",
+            "y"
+          ]
+        ],
+        "expected_size": 1,
+        "admissible": true,
+        "A_priority": 3
+      },
+      {
+        "id": "duplicate_subgraph",
+        "expression": [
+          "ADD",
+          [
+            "ADD",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "INPUT",
+              "y"
+            ]
+          ],
+          [
+            "ADD",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "INPUT",
+              "y"
+            ]
+          ]
+        ],
+        "expected_size": 2,
+        "admissible": true,
+        "A_priority": 4
+      },
+      {
+        "id": "argument_order_preserved",
+        "expression": [
+          "ADD",
+          [
+            "ADD",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "INPUT",
+              "y"
+            ]
+          ],
+          [
+            "ADD",
+            [
+              "INPUT",
+              "y"
+            ],
+            [
+              "INPUT",
+              "x"
+            ]
+          ]
+        ],
+        "expected_size": 3,
+        "admissible": true,
+        "A_priority": 5
+      },
+      {
+        "id": "both_ITE_branches_count",
+        "expression": [
+          "ITE",
+          [
+            "EQ",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "INPUT",
+              "x"
+            ]
+          ],
+          [
+            "INPUT",
+            "x"
+          ],
+          [
+            "ADD",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "CONST",
+              1
+            ]
+          ]
+        ],
+        "expected_size": 3,
+        "admissible": true,
+        "A_priority": 5
+      },
+      {
+        "id": "expanded_double",
+        "expression": [
+          "CALL",
+          "double",
+          [
+            "ADD",
+            [
+              "INPUT",
+              "x"
+            ],
+            [
+              "INPUT",
+              "y"
+            ]
+          ]
+        ],
+        "expected_size": 2,
+        "admissible": true
+      },
+      {
+        "id": "expanded_max",
+        "expression": [
+          "CALL",
+          "max_u4",
+          [
+            "INPUT",
+            "x"
+          ],
+          [
+            "INPUT",
+            "y"
+          ]
+        ],
+        "expected_size": 2,
+        "admissible": true
+      },
+      {
+        "id": "boundary_12",
+        "expression": [
+          "SHL1",
+          [
+            "SHL1",
+            [
+              "SHL1",
+              [
+                "SHL1",
+                [
+                  "SHL1",
+                  [
+                    "SHL1",
+                    [
+                      "SHL1",
+                      [
+                        "SHL1",
+                        [
+                          "SHL1",
+                          [
+                            "SHL1",
+                            [
+                              "SHL1",
+                              [
+                                "SHL1",
+                                [
+                                  "INPUT",
+                                  "x"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected_size": 12,
+        "admissible": true,
+        "A_priority": 13
+      },
+      {
+        "id": "boundary_13",
+        "expression": [
+          "SHL1",
+          [
+            "SHL1",
+            [
+              "SHL1",
+              [
+                "SHL1",
+                [
+                  "SHL1",
+                  [
+                    "SHL1",
+                    [
+                      "SHL1",
+                      [
+                        "SHL1",
+                        [
+                          "SHL1",
+                          [
+                            "SHL1",
+                            [
+                              "SHL1",
+                              [
+                                "SHL1",
+                                [
+                                  "SHL1",
+                                  [
+                                    "INPUT",
+                                    "x"
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected_size": 13,
+        "admissible": false,
+        "A_priority": 14
+      },
+      {
+        "id": "unreachable_nodes_not_counted",
+        "expression": [
+          "CONST",
+          7
+        ],
+        "unreachable_expressions": [
+          [
+            "SHL1",
+            [
+              "SHL1",
+              [
+                "SHL1",
+                [
+                  "SHL1",
+                  [
+                    "SHL1",
+                    [
+                      "SHL1",
+                      [
+                        "SHL1",
+                        [
+                          "SHL1",
+                          [
+                            "SHL1",
+                            [
+                              "SHL1",
+                              [
+                                "SHL1",
+                                [
+                                  "SHL1",
+                                  [
+                                    "SHL1",
+                                    [
+                                      "INPUT",
+                                      "x"
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected_size": 0,
+        "admissible": true,
+        "A_priority": 1
+      }
+    ],
+    "invalid_program_conditions": [
+      "unknown_opcode",
+      "unknown_input",
+      "wrong_arity",
+      "wrong_argument_type",
+      "constant_out_of_range",
+      "cycle_even_if_unreachable",
+      "output_type_Bool",
+      "unknown_macro",
+      "recursive_macro",
+      "macro_free_variable",
+      "macro_unused_parameter",
+      "macro_body_without_primitive_operation",
+      "same_macro_identity_different_body"
+    ]
+  },
+  "version_policy": {
+    "arithmetic_typing_or_observable_behavior_change": "new_semantics_id_and_protocol_version",
+    "size_counting_priorities_statuses_or_required_fields_change": "new_protocol_version",
+    "library_or_weights_change": "new_run_manifest_and_digests",
+    "mix_incompatible_versions_in_same_comparison": false,
+    "md_json_disagreement": "ERROR_INVALID_PROTOCOL_no_silent_precedence",
+    "unknown_schema_version_or_semantics_token": "ERROR_INVALID_PROTOCOL"
+  },
+  "stage9_selection": {
+    "schema_version": "1.0.0",
+    "recipe": "greedy-mdl-or-tune-v1",
+    "active_library_limit": 32,
+    "source": "one audited primitive stage-8 pool per audited stage-7 A corpus; same eligible sorted-ID prefix for C and D",
+    "primitive_weights": "unchanged stage-7 B weights; no tune access for B or C",
+    "block_weight": "ceil(sum of B weights of reachable unique primitive body nodes / number of those nodes)",
+    "substitution": "typed calls, one or two BV4 arguments, BV4 or Bool result; expansion and structural merging before size check",
+    "compact_search_bound": "at most max_operations reachable unique nonterminal compact nodes in addition to the expanded bound; all primitive DAGs up to the expanded bound remain present",
+    "candidate_order": [
+      "compact_symbol_cost",
+      "expanded_unique_primitive_size",
+      "compact_key"
+    ],
+    "C": {
+      "objective": "sum of encoded compact training DAG lengths plus stored definitions",
+      "graph_length": "1 root reference + sum(1 symbol atom + arity argument-reference atoms)",
+      "definition_length": "2 name/type atoms + parameter_count + graph_length(body)",
+      "compression": "greedy greatest positive reachable-DAG saving per occurrence; recompute overlap/sharing; ties by block ID then canonical primitive node ID",
+      "selection": "greedy greatest strict reduction; recompute each addition; ties by block ID"
+    },
+    "D": {
+      "data": "lexicographically first configured tune task IDs of the same manifest and seed; no private reference or test/shift task files",
+      "objective": [
+        "maximize fully verified solves",
+        "minimize sum of actual CPU for solves and fixed full trial CPU penalty for every unsuccessful task"
+      ],
+      "failure_penalty": "fixed quota avoids rewarding crashes or polling overshoot noise; all actual CPU, including overshoot, remains charged in the ledger",
+      "search_state": "fresh worker and clean search for every proposal/task",
+      "selection": "same greedy addition schedule; partial rounds never select a winner",
+      "preparation": "training + weight fitting + mining + block checks + ALL selection work including rejected trials, attributed once per variant/corpus; selection itself has a separate CPU ceiling"
+    },
+    "bounds": "explicit max candidates, rounds, evaluations, tune tasks, per-run CPU/memory/wall/work limits, total selection CPU; configs/stage9_c.json and stage9_d.json",
+    "baseline_and_ablation": "empty C/D library reproduces B search and weight/library digests; preparation expenses are retained once, not charged per task",
+    "freeze": "library, weights, pool, corpus, decision record and measured config digests",
+    "tuning_opportunities": "B: fixed Laplace smoothing recipe only; C: fixed description code and greedy selection on train only; D: bounded tune trials; generator/mining/algorithm changes only on pilot before stage-10 freeze"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "variant": "A",
+  "grammar_id": "bv4-primitives-ordered-dag-a-v1",
+  "max_operations": 3,
+  "max_candidates": 200000,
+  "max_construction_steps": 20000000,
+  "max_buffered_candidates": 100000,
+  "max_buffered_key_bytes": 67108864,
+  "max_key_bytes": 1048576
+}

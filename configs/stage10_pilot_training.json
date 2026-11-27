@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "recipe": "laplace-soft-cap2-v1",
+  "smoothing": 1,
+  "run": {
+    "schema_version": "1.0.0",
+    "variant": "A",
+    "purpose": "training",
+    "seed": 17,
+    "cpu_limits_with_scopes": [
+      {
+        "scope": "run_total",
+        "limit_ns": 5000000000
+      }
+    ],
+    "memory_limit_bytes": 536870912,
+    "wall_timeout_ns": 30000000000,
+    "poll_interval_ns": 5000000,
+    "gomaxprocs": 1,
+    "search": {
+      "schema_version": "1.0.0",
+      "variant": "A",
+      "grammar_id": "bv4-eusolver-oe-v1",
+      "max_operations": 12,
+      "max_candidates": 5000000,
+      "max_construction_steps": 200000000,
+      "max_buffered_candidates": 500000,
+      "max_buffered_key_bytes": 67108864,
+      "max_key_bytes": 1048576
+    }
+  }
+}

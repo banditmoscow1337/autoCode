@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "formal-synthesis-bv4-dag",
+  "protocol_version": "1.0.0",
+  "semantics_id": "bv4-pure-dag-1",
+  "graph": {
+    "nodes": [
+      {
+        "op": "INPUT",
+        "type": "BV4",
+        "input": "x"
+      },
+      {
+        "op": "INPUT",
+        "type": "BV4",
+        "input": "y"
+      },
+      {
+        "op": "ADD",
+        "type": "BV4",
+        "args": [
+          0,
+          1
+        ]
+      }
+    ],
+    "root": 2
+  }
+}

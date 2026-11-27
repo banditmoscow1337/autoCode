@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "formal-synthesis-bv4-dag",
+  "protocol_version": "1.0.0",
+  "semantics_id": "bv4-pure-dag-1",
+  "blocks": [
+    {
+      "block_id": "double",
+      "definition_version": "1",
+      "parameters": [
+        "a"
+      ],
+      "output_type": "BV4",
+      "body": {
+        "nodes": [
+          {
+            "op": "PARAM",
+            "type": "BV4",
+            "param": "a"
+          },
+          {
+            "op": "ADD",
+            "type": "BV4",
+            "args": [
+              0,
+              0
+            ]
+          }
+        ],
+        "root": 1
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "op": "INPUT",
+        "type": "BV4",
+        "input": "x"
+      },
+      {
+        "op": "CALL",
+        "type": "BV4",
+        "args": [
+          0
+        ],
+        "block": {
+          "block_id": "double",
+          "definition_version": "1"
+        }
+      },
+      {
+        "op": "ADD",
+        "type": "BV4",
+        "args": [
+          0,
+          0
+        ]
+      },
+      {
+        "op": "ADD",
+        "type": "BV4",
+        "args": [
+          1,
+          2
+        ]
+      }
+    ],
+    "root": 3
+  }
+}

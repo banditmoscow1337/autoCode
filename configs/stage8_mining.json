@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "algorithm": "primitive-single-exit-cuts-v1",
+  "min_operations": 2,
+  "max_operations": 6,
+  "max_candidates": 10000,
+  "max_occurrences": 100000
+}

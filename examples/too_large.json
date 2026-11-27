@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "formal-synthesis-bv4-dag",
+  "protocol_version": "1.0.0",
+  "semantics_id": "bv4-pure-dag-1",
+  "blocks": [
+    {
+      "block_id": "big",
+      "definition_version": "1",
+      "parameters": [
+        "a"
+      ],
+      "output_type": "BV4",
+      "body": {
+        "nodes": [
+          {
+            "op": "PARAM",
+            "type": "BV4",
+            "param": "a"
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              0
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              1
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              2
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              3
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              4
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              5
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              6
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              7
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              8
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              9
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              10
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              11
+            ]
+          },
+          {
+            "op": "SHL1",
+            "type": "BV4",
+            "args": [
+              12
+            ]
+          }
+        ],
+        "root": 13
+      }
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "op": "INPUT",
+        "type": "BV4",
+        "input": "x"
+      },
+      {
+        "op": "CALL",
+        "type": "BV4",
+        "args": [
+          0
+        ],
+        "block": {
+          "block_id": "big",
+          "definition_version": "1"
+        }
+      }
+    ],
+    "root": 1
+  }
+}
